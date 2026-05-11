@@ -1,11 +1,76 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TODO-List</title>
-</head>
-<body>
-    <h1>TODO_List</h1>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Todo List</title>
+    <link rel="stylesheet" href ="style.css" />
+  </head>
+  <body class="dark">
+    <div class="app">
+      <header>
+        <div class="header-top">
+          <div>
+            <h1>✅ My Tasks</h1>
+            <p id="counter">0 of 0 tasks completed</p>
+          </div>
+          <button id="themeBtn" onclick="toggleTheme()">☀️</button>
+        </div>
+        <div class="progress-track">
+          <div class="progress-bar" id="progressBar"></div>
+        </div>
+      </header>
+
+      <!-- Add Todo -->
+      <div class="add-card">
+        <div class="add-row">
+          <input
+            type="text"
+            id="taskInput"
+            placeholder="Add a new task..."
+            onkeydown="if (event.key === 'Enter') addTodo();"
+          />
+          <button class="add-btn" onclick="addTodo()">+</button>
+        </div>
+        <div class="add-meta">
+          <select id="catSelect">
+            <option>Personal</option>
+            <option>Work</option>
+            <option>Shopping</option>
+            <option>Health</option>
+            <option>Study</option>
+          </select>
+          <input type="date" id="dateInput" />
+          <button id="impBtn" class="imp-btn" onclick="toggleImportantNew()">
+            ⭐ Normal
+          </button>
+        </div>
+      </div>
+
+      <!-- Search -->
+      <div class="search-wrap">
+        <span class="search-icon">🔍</span>
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="Search tasks..."
+          oninput="renderTodos()"
+        />
+      </div>
+
+      <!-- Filters -->
+      <div class="filters" id="filters"></div>
+
+      <!-- Stats -->
+      <div class="stats" id="stats"></div>
+
+      <!-- Todo List -->
+      <div class="todo-list" id="todoList"></div>
+
+      <!-- Clear Button -->
+      <div id="clearWrap"></div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
 </html>
